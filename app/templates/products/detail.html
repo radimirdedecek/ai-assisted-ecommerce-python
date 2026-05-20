@@ -107,7 +107,7 @@
                             </a>
                         </li>
                         <li class="mb-2">
-                            <strong>SKU:</strong> PROD-{{ product.id|string.rjust(6, '0') }}
+                            <strong>SKU:</strong> PROD-{{ "%06d"|format(product.id) }}
                         </li>
                         <li class="mb-2">
                             <strong>Added:</strong> {{ product.created_at.strftime('%B %d, %Y') }}
