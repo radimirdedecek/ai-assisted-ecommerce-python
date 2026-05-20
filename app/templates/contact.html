@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - eCommerce Store{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="jumbotron bg-light p-5 rounded-lg mb-4">
+            <h1 class="display-4">Contact Us</h1>
+            <p class="lead">We're here to help! Get in touch with our team.</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Send us a Message</h4>
+            </div>
+            <div class="card-body">
+                <form>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="firstName" class="form-label">First Name *</label>
+                            <input type="text" class="form-control" id="firstName" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="lastName" class="form-label">Last Name *</label>
+                            <input type="text" class="form-control" id="lastName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address *</label>
+                        <input type="email" class="form-control" id="email" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="subject" class="form-label">Subject *</label>
+                        <select class="form-select" id="subject" required>
+                            <option value="" selected disabled>Select a subject</option>
+                            <option value="order">Order Inquiry</option>
+                            <option value="shipping">Shipping & Delivery</option>
+                            <option value="returns">Returns & Refunds</option>
+                            <option value="product">Product Questions</option>
+                            <option value="account">Account Issues</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Message *</label>
+                        <textarea class="form-control" id="message" rows="5" required></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="newsletter">
+                            <label class="form-check-label" for="newsletter">
+                                Subscribe to our newsletter for updates and promotions
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title mb-4">
+                    <i class="fas fa-map-marker-alt text-primary me-2"></i> Our Location
+                </h5>
+                <address class="mb-0">
+                    <strong>eCommerce Store Headquarters</strong><br>
+                    123 Store Street<br>
+                    City, State 12345<br>
+                    United States
+                </address>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title mb-4">
+                    <i class="fas fa-phone text-primary me-2"></i> Contact Information
+                </h5>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2">
+                        <strong>Phone:</strong><br>
+                        <a href="tel:+12345678900" class="text-decoration-none">+1 (234) 567-8900</a>
+                    </li>
+                    <li class="mb-2">
+                        <strong>Email:</strong><br>
+                        <a href="mailto:info@ecommercestore.com" class="text-decoration-none">info@ecommercestore.com</a>
+                    </li>
+                    <li class="mb-2">
+                        <strong>Support:</strong><br>
+                        <a href="mailto:support@ecommercestore.com" class="text-decoration-none">support@ecommercestore.com</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title mb-4">
+                    <i class="fas fa-clock text-primary me-2"></i> Business Hours
+                </h5>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2">
+                        <strong>Monday - Friday:</strong><br>
+                        9:00 AM - 6:00 PM EST
+                    </li>
+                    <li class="mb-2">
+                        <strong>Saturday:</strong><br>
+                        10:00 AM - 4:00 PM EST
+                    </li>
+                    <li>
+                        <strong>Sunday:</strong><br>
+                        Closed
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Frequently Asked Questions</h4>
+            </div>
+            <div class="card-body">
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                How long does shipping take?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Standard shipping typically takes 5-7 business days. Express shipping (2-3 business days) 
+                                is available for an additional fee. Shipping times may vary based on your location 
+                                and product availability.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                What is your return policy?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                We offer a 30-day return policy for most items. Products must be in original condition 
+                                with all tags and packaging. Some items (like personalized products) may not be eligible 
+                                for return. Please contact our support team for specific return instructions.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                Do you ship internationally?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes, we ship to over 50 countries worldwide. International shipping times vary by 
+                                destination and customs processing. Additional shipping charges and import duties 
+                                may apply depending on your country's regulations.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                How can I track my order?
+                            </button>
+                        </h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Once your order ships, you'll receive a tracking number via email. You can use this 
+                                number to track your package on our website or the carrier's website. If you have 
+                                any issues tracking your order, please contact our support team.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                What payment methods do you accept?
+                            </button>
+                        </h2>
+                        <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                We accept all major credit cards (Visa, MasterCard, American Express, Discover), 
+                                PayPal, Apple Pay, and Google Pay. All payments are processed securely through 
+                                encrypted connections.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12 text-center">
+        <div class="p-5 bg-light rounded">
+            <h3>Still Need Help?</h3>
+            <p class="lead">Check our <a href="#">Help Center</a> or call our support team.</p>
+            <a href="tel:+12345678900" class="btn btn-primary btn-lg me-2">
+                <i class="fas fa-phone"></i> Call Now
+            </a>
+            <a href="mailto:support@ecommercestore.com" class="btn btn-outline-primary btn-lg">
+                <i class="fas fa-envelope"></i> Email Support
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

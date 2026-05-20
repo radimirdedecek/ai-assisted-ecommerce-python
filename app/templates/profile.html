@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - eCommerce Store{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0">My Profile</h1>
+            <div>
+                <a href="{{ url_for('auth.update_profile') }}" class="btn btn-outline-primary btn-sm">
+                    <i class="fas fa-edit"></i> Edit Profile
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- User Information -->
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Account Information</h5>
+            </div>
+            <div class="card-body text-center">
+                <div class="mb-4">
+                    <div class="rounded-circle bg-secondary d-inline-flex align-items-center justify-content-center" 
+                         style="width: 120px; height: 120px;">
+                        <i class="fas fa-user fa1-3x text-light"></i>
+                    </div>
+                </div>
+                
+                <h4>{{ current_user.first_name }} {{ current_user.last_name }}</h4>
+                <p class="text-muted">@{{ current_user.username }}</p>
+                
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('auth.update_profile') }}" class="btn btn-primary">
+                        <i class="fas fa-user-edit"></i> Update Profile
+                    </a>
+                    <form action="{{ url_for('auth.delete_profile') }}" method="POST" 
+                          onsubmit="return confirm('Are you sure you want to delete your account? This action cannot be undone.');">
+                        <button type="submit" class="btn btn-outline-danger w-100">
+                            <i class="fas fa-trash-alt"></i> Delete Account
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Account Status</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-3">
+                        <strong>Member Since:</strong><br>
+                        {{ current_user.created_at.strftime('%B %d, %Y') }}
+                    </li>
+                    <li class="mb-3">
+                        <strong>Account Type:</strong><br>
+                        {% if current_user.is_admin %}
+                        <span class="badge bg-danger">Administrator</span>
+                        {% else %}
+                        <span class="badge bg-success">Regular User</span>
+                        {% endif %}
+                    </li>
+                    <li>
+                        <strong>Email Verified:</strong><br>
+                        <span class="badge bg-warning">Pending</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Profile Details -->
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Personal Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <strong>First Name:</strong><br>
+                        {{ current_user.first_name or 'Not set' }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Last Name:</strong><br>
+                        {{ current_user.last_name or 'Not set' }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Username:</strong><br>
+                        {{ current_user.username }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Email:</strong><br>
+                        {{ current_user.email }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Phone:</strong><br>
+                        {{ current_user.phone or 'Not set' }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Shipping Address</h5>
+            </div>
+            <div class="card-body">
+                {% if current_user.address %}
+                <address class="mb-0">
+                    {{ current_user.address }}<br>
+                    {% if current_user.city %}{{ current_user.city }}, {% endif %}
+                    {% if current_user.state %}{{ current_user.state }} {% endif %}
+                    {% if current_user.zip_code %}{{ current_user.zip_code }}<br>{% endif %}
+                    {% if current_user.country %}{{ current_user.country }}{% endif %}
+                </address>
+                {% else %}
+                <p class="text-muted mb-0">No shipping address set.</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Recent Orders -->
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Recent Orders</h5>
+                <a href="{{ url_for('orders.list_orders') }}" class="btn btn-outline-primary btn-sm">
+                    View All Orders
+                </a>
+            </div>
+            <div class="card-body">
+                {% if current_user.orders %}
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Order #</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in current_user.orders[:5] %}
+                            <tr>
+                                <td>{{ order.order_number }}</td>
+                                <td>{{ order.created_at.strftime('%Y-%m-%d') }}</td>
+                                <td>${{ "%.2f"|format(order.total_amount) }}</td>
+                                <td>
+                                    <span class="badge 
+                                        {% if order.status == 'delivered' %}bg-success
+                                        {% elif order.status == 'shipped' %}bg-info
+                                        {% elif order.status == 'processing' %}bg-warning
+                                        {% elif order.status == 'pending' %}bg-secondary
+                                        {% else %}bg-danger{% endif %}">
+                                        {{ order.status|title }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('orders.order_detail', order_id=order.id) }}" 
+                                       class="btn btn-sm btn-outline-primary">
+                                        View
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-shopping-bag fa-3x text-muted mb-3"></i>
+                    <h5>No orders yet</h5>
+                    <p class="text-muted">You haven't placed any orders yet.</p>
+                    <a href="{{ url_for('products.list_products') }}" class="btn btn-primary">
+                        <i class="fas fa-shopping-cart"></i> Start Shopping
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Stats -->
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h2 class="display-6 text-primary">{{ current_user.orders|length }}</h2>
+                <p class="text-muted mb-0">Total Orders</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h2 class="display-6 text-primary">
+                    {% set cart_count = current_user.cart_items|length %}
+                    {{ cart_count }}
+                </h2>
+                <p class="text-muted mb-0">Items in Cart</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h2 class="display-6 text-primary">0</h2>
+                <p class="text-muted mb-0">Wishlist Items</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h2 class="display-6 text-primary">0</h2>
+                <p class="text-muted mb-0">Reviews</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,377 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - eCommerce Store{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Product Images -->
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-body text-center">
+                {% if product.image_url %}
+                <img src="{{ product.image_url }}" class="img-fluid rounded" alt="{{ product.name }}" 
+                     style="max-height: 400px; object-fit: contain;">
+                {% else %}
+                <div class="bg-secondary rounded d-flex align-items-center justify-content-center" 
+                     style="height: 400px;">
+                    <i class="fas fa-image fa-5x text-light"></i>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Thumbnail Gallery (if we had multiple images) -->
+        <div class="row g-2">
+            <div class="col-3">
+                <div class="border rounded p-2 text-center" style="cursor: pointer;">
+                    {% if product.image_url %}
+                    <img src="{{ product.image_url }}" class="img-fluid" alt="Thumbnail 1" 
+                         style="height: 80px; object-fit: cover;">
+                    {% else %}
+                    <div class="bg-secondary d-flex align-items-center justify-content-center" 
+                         style="height: 80px;">
+                        <i class="fas fa-image text-light"></i>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            <!-- Add more thumbnails here if we have multiple images -->
+        </div>
+    </div>
+
+    <!-- Product Details -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <!-- Product Header -->
+                <div class="mb-4">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">
+                                <a href="{{ url_for('products.list_products') }}">Products</a>
+                            </li>
+                            <li class="breadcrumb-item">
+                                <a href="{{ url_for('products.list_products') }}?category={{ product.category.id }}">
+                                    {{ product.category.name }}
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+                        </ol>
+                    </nav>
+
+                    <h1 class="h2 mb-2">{{ product.name }}</h1>
+                    
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="badge {% if product.stock_quantity > 0 %}bg-success{% else %}bg-danger{% endif %} me-3">
+                            {% if product.stock_quantity > 0 %}
+                                In Stock ({{ product.stock_quantity }} available)
+                            {% else %}
+                                Out of Stock
+                            {% endif %}
+                        </span>
+                        <span class="text-muted">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star-half-alt text-warning"></i>
+                            (42 reviews)
+                        </span>
+                    </div>
+
+                    <div class="mb-4">
+                        <span class="h3 text-primary">${{ "%.2f"|format(product.price) }}</span>
+                        {% if product.stock_quantity > 0 %}
+                        <small class="text-success ms-2">
+                            <i class="fas fa-check-circle"></i> Available
+                        </small>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Product Description -->
+                <div class="mb-4">
+                    <h5 class="mb-3">Description</h5>
+                    <p class="text-muted">{{ product.description }}</p>
+                </div>
+
+                <!-- Product Details -->
+                <div class="mb-4">
+                    <h5 class="mb-3">Product Details</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <strong>Category:</strong> 
+                            <a href="{{ url_for('products.list_products') }}?category={{ product.category.id }}" 
+                               class="text-decoration-none">
+                                {{ product.category.name }}
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <strong>SKU:</strong> PROD-{{ product.id|string.rjust(6, '0') }}
+                        </li>
+                        <li class="mb-2">
+                            <strong>Added:</strong> {{ product.created_at.strftime('%B %d, %Y') }}
+                        </li>
+                        <li class="mb-2">
+                            <strong>Last Updated:</strong> {{ product.updated_at.strftime('%B %d, %Y') }}
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Add to Cart Form -->
+                {% if product.stock_quantity > 0 %}
+                <div class="card bg-light mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">Add to Cart</h5>
+                        
+                        {% if in_cart %}
+                        <div class="alert alert-info mb-3">
+                            <i class="fas fa-info-circle"></i> 
+                            This item is already in your cart ({{ cart_quantity }} items).
+                        </div>
+                        {% endif %}
+
+                        <form action="{{ url_for('products.add_to_cart', product_id=product.id) }}" method="POST" 
+                              id="add-to-cart-form">
+                            <div class="row g-3 align-items-center">
+                                <div class="col-auto">
+                                    <label for="quantity" class="col-form-label">Quantity:</label>
+                                </div>
+                                <div class="col-auto">
+                                    <div class="input-group" style="width: 120px;">
+                                        <button class="btn btn-outline-secondary" type="button" id="decrease-qty">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <input type="number" class="form-control text-center" name="quantity" 
+                                               id="quantity" value="1" min="1" max="{{ product.stock_quantity }}">
+                                        <button class="btn btn-outline-secondary" type="button" id="increase-qty">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-auto">
+                                    <span class="text-muted">
+                                        Max: {{ product.stock_quantity }} items
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="mt-4">
+                                {% if current_user.is_authenticated %}
+                                <button type="submit" class="btn btn-primary btn-lg w-100 mb-2">
+                                    <i class="fas fa-cart-plus"></i> Add to Cart
+                                </button>
+                                {% else %}
+                                <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg w-100 mb-2">
+                                    <i class="fas fa-sign-in-alt"></i> Login to Add to Cart
+                                </a>
+                                {% endif %}
+                                
+                                <button type="button" class="btn btn-outline-secondary btn-lg w-100" disabled>
+                                    <i class="fas fa-heart"></i> Add to Wishlist
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                {% else %}
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i> 
+                    This product is currently out of stock. Please check back later.
+                </div>
+                {% endif %}
+
+                <!-- Share and Actions -->
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <button class="btn btn-outline-secondary btn-sm" disabled>
+                            <i class="fas fa-share-alt"></i> Share
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm ms-2" disabled>
+                            <i class="fas fa-flag"></i> Report
+                        </button>
+                    </div>
+                    <div>
+                        {% if current_user.is_authenticated and current_user.is_admin %}
+                        <a href="{{ url_for('products.admin_edit_product', product_id=product.id) }}" 
+                           class="btn btn-warning btn-sm">
+                            <i class="fas fa-edit"></i> Edit Product
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Related Products -->
+{% if related_products %}
+<div class="row mt-5">
+    <div class="col-12">
+        <h3 class="mb-4">Related Products</h3>
+        <div class="row">
+            {% for related_product in related_products %}
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="card h-100">
+                    {% if related_product.image_url %}
+                    <img src="{{ related_product.image_url }}" class="card-img-top" alt="{{ related_product.name }}" 
+                         style="height: 150px; object-fit: cover;">
+                    {% else %}
+                    <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" 
+                         style="height: 150px;">
+                        <i class="fas fa-image fa-2x text-light"></i>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="card-body">
+                        <h6 class="card-title">{{ related_product.name|truncate(40) }}</h6>
+                        <p class="card-text text-muted small">{{ related_product.description|truncate(60) }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="h6 mb-0">${{ "%.2f"|format(related_product.price) }}</span>
+                            <span class="badge {% if related_product.stock_quantity > 0 %}bg-success{% else %}bg-danger{% endif %}">
+                                {% if related_product.stock_quantity > 0 %}In Stock{% else %}Out{% endif %}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="card-footer bg-transparent">
+                        <a href="{{ url_for('products.product_detail', product_id=related_product.id) }}" 
+                           class="btn btn-outline-primary btn-sm w-100">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Reviews Section (Placeholder) -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Customer Reviews</h5>
+            </div>
+            <div class="card-body">
+                <div class="text-center py-5">
+                    <i class="fas fa-comments fa-3x text-muted mb-3"></i>
+                    <h4>No reviews yet</h4>
+                    <p class="text-muted">Be the first to review this product!</p>
+                    <button class="btn btn-primary" disabled>
+                        <i class="fas fa-pen"></i> Write a Review
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Quantity controls
+    document.getElementById('decrease-qty').addEventListener('click', function() {
+        const quantityInput = document.getElementById('quantity');
+        let value = parseInt(quantityInput.value);
+        if (value > 1) {
+            quantityInput.value = value - 1;
+        }
+    });
+
+    document.getElementById('increase-qty').addEventListener('click', function() {
+        const quantityInput = document.getElementById('quantity');
+        const max = parseInt(quantityInput.max);
+        let value = parseInt(quantityInput.value);
+        if (value < max) {
+            quantityInput.value = value + 1;
+        }
+    });
+
+    // Validate quantity on input
+    document.getElementById('quantity').addEventListener('change', function() {
+        let value = parseInt(this.value);
+        const max = parseInt(this.max);
+        const min = parseInt(this.min);
+        
+        if (isNaN(value) || value < min) {
+            this.value = min;
+        } else if (value > max) {
+            this.value = max;
+        }
+    });
+
+    // Add to cart with AJAX
+    document.getElementById('add-to-cart-form')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        if (!{{ current_user.is_authenticated|tojson }}) {
+            window.location.href = "{{ url_for('auth.login') }}";
+            return;
+        }
+
+        const formData = new FormData(this);
+        
+        fetch(this.action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => {
+            if (response.ok) {
+                return response.json();
+            }
+            throw new Error('Network response was not ok');
+        })
+        .then(data => {
+            if (data.success) {
+                // Show success message
+                const alert = document.createElement('div');
+                alert.className = 'alert alert-success alert-dismissible fade show position-fixed top-0 end-0 m-3';
+                alert.style.zIndex = '1050';
+                alert.innerHTML = `
+                    ${data.message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                document.body.appendChild(alert);
+                
+                // Update cart count in navbar
+                fetch("{{ url_for('cart.get_cart_count') }}")
+                    .then(response => response.json())
+                    .then(cartData => {
+                        const cartCount = document.querySelector('.cart-count');
+                        if (cartCount) {
+                            cartCount.textContent = cartData.count;
+                        }
+                    });
+                
+                // Remove alert after 3 seconds
+                setTimeout(() => {
+                    alert.remove();
+                }, 3000);
+                
+                // Update cart status on page
+                const cartStatus = document.querySelector('.alert-info');
+                if (cartStatus) {
+                    const quantity = parseInt(document.getElementById('quantity').value);
+                    cartStatus.innerHTML = `
+                        <i class="fas fa-info-circle"></i> 
+                        This item is already in your cart (${quantity} items added).
+                    `;
+                }
+            } else {
+                alert(data.message || 'Error adding to cart');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred. Please try again.');
+        });
+    });
+</script>
+{% endblock %}

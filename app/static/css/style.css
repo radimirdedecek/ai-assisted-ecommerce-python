@@ -1,0 +1,174 @@
+/* eCommerce Store Custom Styles */
+
+/* General Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* Card Styles */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #e0e0e0;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-img-top {
+    object-fit: cover;
+}
+
+/* Product Card */
+.product-card .card-footer {
+    background-color: transparent;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Cart Styles */
+.cart-item {
+    border-bottom: 1px solid #e0e0e0;
+    padding: 15px 0;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-total {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Button Styles */
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+.btn-outline-primary:hover {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+/* Form Styles */
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Alert Styles */
+.alert {
+    border-radius: 0.5rem;
+}
+
+/* Navigation */
+.navbar {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+/* Footer */
+footer {
+    margin-top: auto;
+}
+
+/* Product Detail */
+.product-detail-image {
+    max-height: 400px;
+    object-fit: contain;
+}
+
+/* Checkout */
+.checkout-section {
+    background-color: white;
+    border-radius: 0.5rem;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Order Status Badges */
+.badge-status-pending {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.badge-status-processing {
+    background-color: #17a2b8;
+    color: #fff;
+}
+
+.badge-status-shipped {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.badge-status-delivered {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+.badge-status-cancelled {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .jumbotron {
+        padding: 2rem 1rem;
+    }
+    
+    .card {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Loading Spinner */
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* Price Display */
+.price-display {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #28a745;
+}
+
+/* Stock Indicator */
+.stock-indicator {
+    font-size: 0.9rem;
+}
+
+.stock-indicator.in-stock {
+    color: #28a745;
+}
+
+.stock-indicator.out-of-stock {
+    color: #dc3545;
+}
+
+/* Quantity Input */
+.quantity-input {
+    width: 80px;
+    text-align: center;
+}
+
+/* Cart Count Badge */
+.cart-count {
+    position: relative;
+    top: -10px;
+    right: -5px;
+}
