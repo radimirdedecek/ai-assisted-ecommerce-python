@@ -79,10 +79,17 @@ def add_to_cart(product_id):
     quantity = int(request.form.get("quantity", 1))
 
     if quantity <= 0:
+        if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+            return jsonify({"success": False, "message": "Quantity must be at least 1."}), 400
         flash("Quantity must be at least 1.", "danger")
         return redirect(url_for("products.product_detail", product_id=product_id))
 
     if quantity > product.stock_quantity:
+        if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+            return (
+                jsonify({"success": False, "message": f"Only {product.stock_quantity} items available in stock."}),
+                400,
+            )
         flash(f"Only {product.stock_quantity} items available in stock.", "danger")
         return redirect(url_for("products.product_detail", product_id=product_id))
 
@@ -93,6 +100,13 @@ def add_to_cart(product_id):
         # Update quantity
         new_quantity = cart_item.quantity + quantity
         if new_quantity > product.stock_quantity:
+            if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+                return (
+                    jsonify(
+                        {"success": False, "message": f"Cannot add more than {product.stock_quantity} items total."}
+                    ),
+                    400,
+                )
             flash(f"Cannot add more than {product.stock_quantity} items total.", "danger")
             return redirect(url_for("products.product_detail", product_id=product_id))
 
@@ -103,8 +117,18 @@ def add_to_cart(product_id):
         db.session.add(cart_item)
 
     db.session.commit()
-    flash(f"{product.name} added to cart!", "success")
 
+    if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+        return jsonify(
+            {
+                "success": True,
+                "message": f"{product.name} added to cart!",
+                "cart_item_id": cart_item.id,
+                "quantity": cart_item.quantity,
+            }
+        )
+
+    flash(f"{product.name} added to cart!", "success")
     return redirect(url_for("products.product_detail", product_id=product_id))
 
 

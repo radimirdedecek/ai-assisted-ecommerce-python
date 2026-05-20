@@ -1,15 +1,39 @@
-# eCommerce Store
+# eCommerce Store - Full-stack Python eShop developed via Agentic Programming
 
 A modern, fully-featured eCommerce web application built with Flask, SQLAlchemy, and Bootstrap.
+Demonstrates autonomous code generation, project scaffolding, and database seeding using VS Code + Cline + DeepSeek-V3.1
 
 ## Features
 
 - **User Authentication**: Registration, login, logout, and profile management
 - **Product Catalog**: Browse products by category with search and filtering
-- **Shopping Cart**: Add, update, and remove items from cart
+- **Shopping Cart**: Add, update, and remove items from cart with real-time updates
+- **Stripe Payment Integration**: Secure checkout with Stripe payment processing
 - **Responsive Design**: Mobile-friendly Bootstrap interface
 - **Admin Dashboard**: Product and order management for administrators
 - **RESTful API**: JSON endpoints for cart and product data
+- **Placeholder Images**: Auto-generated product images for development
+
+## Recent Improvements
+
+### Stripe Payment Integration
+- **Secure Checkout**: Integrated Stripe for handling payment processing
+- **Test Mode Ready**: Configured with test API keys for development
+- **Payment Forms**: Custom checkout forms with Stripe Elements
+- **Order Confirmation**: Automatic order creation upon successful payment
+
+### Shopping Cart & Basket Enhancements
+- **Real-time Updates**: Cart updates without page reloads using JavaScript
+- **Quantity Management**: Adjust item quantities directly in cart view
+- **Cart Persistence**: Cart items persist across user sessions
+- **Price Calculations**: Automatic subtotal, tax, and total calculations
+- **Empty State Handling**: User-friendly empty cart messages
+
+### Product Images & Placeholders
+- **Auto-generated Images**: Created placeholder JPEGs for all sample products
+- **Valid File Structure**: Properly formatted minimal JPEG files
+- **404 Prevention**: Eliminated missing image errors in development
+- **Image Management**: Organized static assets in `/static/images/` directory
 
 ## Tech Stack
 
@@ -100,11 +124,11 @@ ecommerce_web/
 ## Usage
 
 ### As a Customer
-1. **Browse Products**: Visit the products page to see all available items
+1. **Browse Products**: Visit the products page to see all available items with placeholder images
 2. **Filter and Search**: Use category filters and search functionality
 3. **View Product Details**: Click on any product to see detailed information
 4. **Add to Cart**: Log in and add products to your shopping cart
-5. **Checkout**: Proceed to checkout from your cart (checkout functionality in development)
+5. **Checkout**: Complete purchases with secure Stripe payment processing
 
 ### As an Administrator
 1. **Admin Access**: Log in with an admin account

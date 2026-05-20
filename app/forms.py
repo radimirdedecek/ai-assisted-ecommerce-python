@@ -1,5 +1,14 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, PasswordField, TextAreaField, DecimalField, IntegerField, SelectField, BooleanField
+from wtforms import (
+    StringField,
+    PasswordField,
+    TextAreaField,
+    DecimalField,
+    IntegerField,
+    SelectField,
+    BooleanField,
+    SubmitField,
+)
 from wtforms.validators import DataRequired, Email, EqualTo, Length, NumberRange, Optional
 from flask_wtf.file import FileField, FileAllowed
 
@@ -23,6 +32,7 @@ class LoginForm(FlaskForm):
     email = StringField("Email", validators=[DataRequired(), Email()])
     password = PasswordField("Password", validators=[DataRequired()])
     remember = BooleanField("Remember Me")
+    submit = SubmitField("Login")
 
 
 class ProfileUpdateForm(FlaskForm):

@@ -31,55 +31,6 @@ def contact():
     return render_template("contact.html")
 
 
-@bp.route("/products")
-def products():
-    """Products listing page with filtering"""
-    category_id = request.args.get("category", type=int)
-    search_query = request.args.get("search", "")
-    page = request.args.get("page", 1, type=int)
-    per_page = 12
-
-    # Build query
-    query = Product.query
-
-    # Filter by category
-    if category_id:
-        query = query.filter_by(category_id=category_id)
-
-    # Filter by search query
-    if search_query:
-        query = query.filter(
-            (Product.name.ilike(f"%{search_query}%")) | (Product.description.ilike(f"%{search_query}%"))
-        )
-
-    # Paginate results
-    products = query.paginate(page=page, per_page=per_page, error_out=False)
-
-    # Get all categories for filter sidebar
-    categories = Category.query.all()
-
-    return render_template(
-        "products/list.html",
-        products=products,
-        categories=categories,
-        category_id=category_id,
-        search_query=search_query,
-    )
-
-
-@bp.route("/product/<int:product_id>")
-def product_detail(product_id):
-    """Product detail page"""
-    product = Product.query.get_or_404(product_id)
-
-    # Get related products (same category)
-    related_products = (
-        Product.query.filter(Product.category_id == product.category_id, Product.id != product.id).limit(4).all()
-    )
-
-    return render_template("products/detail.html", product=product, related_products=related_products)
-
-
 @bp.route("/profile")
 @login_required
 def profile():
