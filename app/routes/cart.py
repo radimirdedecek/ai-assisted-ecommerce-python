@@ -144,6 +144,14 @@ def api_cart():
     )
 
 
+@bp.route("/api/cart/count")
+@login_required
+def get_cart_count():
+    """API endpoint to get cart item count"""
+    cart_count = CartItem.query.filter_by(user_id=current_user.id).count()
+    return jsonify({"count": cart_count})
+
+
 @bp.route("/cart/checkout")
 @login_required
 def checkout():
